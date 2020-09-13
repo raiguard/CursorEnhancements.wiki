@@ -1,1 +1,1 @@
-Welcome to the Factorio-CursorEnhancements wiki!
+[Remote Interface Documentation](Remote-Interface-Documentation)
