@@ -13,7 +13,7 @@ See the [Factorio documentation](https://lua-api.factorio.com/latest/LuaRemote.h
 remote.call("CursorEnhancements", "add_overrides", mod_overrides)
 ```
 
-Add cursor scrolling overrides from your mod.
+Add cursor scrolling overrides from your mod. This function should be called during `on_init` and `on_configuration_changed`, _not_ `on_load`. Attempting to call this during `on_load` will cause a crash.
 
 #### Parameters
 - mod_overrides :: _[CursorScrollOverrides](#CursorScrollOverrides)_: The overrides.
@@ -63,7 +63,7 @@ local cursor_enhancements_overrides = {
   ["ee-infinity-cargo-wagon"] = "ee-infinity-fluid-wagon"
 }
 
-function compatibility.add_cursor_enhancements_overrides()
+local function add_cursor_enhancements_overrides()
   -- check if the interface exists, and if we are compatible with the current interface version
   if
     remote.interfaces["CursorEnhancements"]
@@ -73,4 +73,12 @@ function compatibility.add_cursor_enhancements_overrides()
     remote.call("CursorEnhancements", "add_overrides", cursor_enhancements_overrides)
   end
 end
+
+script.on_init(function()
+  add_cursor_enhancements_overrides()
+end)
+
+script.on_configuration_changed(function()
+  add_cursor_enhancements_overrides()
+end)
 ```
